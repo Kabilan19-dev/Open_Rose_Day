@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day for Indh ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom right, #ff758c, #ff7eb3);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* Falling roses + rose milk */
+.fall {
+    position: absolute;
+    top: -60px;
+    font-size: 32px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.container {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+h1 {
+    color: #e91e63;
+}
+
+p {
+    color: #444;
+    font-size: 17px;
+}
+
+button {
+    margin-top: 12px;
+    padding: 10px 22px;
+    border-radius: 20px;
+    border: none;
+    background: #e91e63;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+input {
+    margin-top: 15px;
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    text-align: center;
+}
+
+/* Hidden sections */
+#lockBox, #finalMessage, #errorMsg {
+    display: none;
+}
+
+#errorMsg {
+    color: red;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+#finalMessage {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #e91e63;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music -->
+<audio id="bgMusic" loop>
+    <source src="en_moochavan.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🌹 Falling Roses + 🥛 Rose Milk -->
+<script>
+const items = ["🌹","🌹","🌹","🥛"];
+for (let i = 0; i < 30; i++) {
+    let el = document.createElement("div");
+    el.className = "fall";
+    el.innerHTML = items[Math.floor(Math.random() * items.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (3 + Math.random() * 5) + "s";
+    document.body.appendChild(el);
+}
+</script>
+
+<div class="container">
+<div class="card">
+
+<h1>Happy Rose Day, Indh ❤️</h1>
+
+<p>
+Some dates are not just numbers…<br>
+Inga tha twist eh 😂🌹
+</p>
+
+<button onclick="playMusic()">Play Music 🎵</button>
+<button onclick="openLock()">Unlock With Memory 🔐</button>
+
+<!-- Password Box -->
+<div id="lockBox">
+    <p><b>Enter our special date 💖</b></p>
+    <input type="text" id="password" placeholder="Example: December 19 2001">
+    <br>
+    <button onclick="checkPassword()">Unlock 💌</button>
+    <div id="errorMsg">Hmm… try again 😏</div>
+</div>
+
+<!-- Final Message -->
+<div id="finalMessage">
+    Indh 💖<br><br>
+    August 2, 2019 —<br>
+    A rose speaks of love silently🫶<br><br>
+    You are the rose that never fades in the garden of my heart<br>
+     <br><br>
+    Neeye en rose 🌹<br>
+    Neeye en rose milk 🥛<br>
+    Neeye en ellame ❤️
+</div>
+
+</div>
+</div>
+
+<script>
+function playMusic() {
+    document.getElementById("bgMusic").play();
+}
+
+function openLock() {
+    document.getElementById("lockBox").style.display = "block";
+}
+
+function checkPassword() {
+    let input = document.getElementById("password").value.toLowerCase().trim();
+    let correct = "august 2 2019";
+
+    if (input === correct) {
+        document.getElementById("finalMessage").style.display = "block";
+        document.getElementById("errorMsg").style.display = "none";
+    } else {
+        document.getElementById("errorMsg").style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
